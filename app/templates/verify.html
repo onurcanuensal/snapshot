@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block main %}
+<form class="card" method="post" action="/login/verify">
+  <input type="hidden" name="token" value="{{ token }}">
+  <button class="btn btn-primary">{{ t.confirm_login }}</button>
+</form>
+{% endblock %}

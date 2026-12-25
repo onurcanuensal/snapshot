@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+<form class="card" method="post" action="/app/company" enctype="multipart/form-data">
+  <h1 class="text-2xl font-bold">{{ t.company }}</h1>
+  <label class="label" for="name">{{ t.company_name }}</label>
+  <input class="input" id="name" name="name" value="{{ company.name }}" autocomplete="organization" maxlength="100" required>
+  {% if company.logo %}<img src="/app/logo" alt="" class="mt-4 h-20 max-w-full object-contain">{% endif %}
+  <label class="label" for="logo">{{ t.logo }}</label>
+  <input class="input" id="logo" type="file" name="logo" accept="image/jpeg,image/png,image/webp">
+  <button class="btn btn-primary mt-5">{{ t.save }}</button>
+</form>
+{% endblock %}

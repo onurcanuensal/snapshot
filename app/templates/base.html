@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
+  <title>{% block title %}Doneshot{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="bg-brand text-white">
+    <div class="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+      {% block brand %}<a href="/app" class="text-xl font-extrabold">Doneshot</a>{% endblock %}
+      <nav class="flex gap-1 text-sm" aria-label="Language">
+        {% for code in langs %}
+        <a href="?lang={{ code }}" hreflang="{{ code }}" class="rounded-full px-2.5 py-1.5 uppercase {{ 'bg-white font-bold text-brand' if code == lang else 'border border-white/40' }}">{{ code }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-xl px-4 py-5">
+    {% if error %}<p class="error" role="alert">{{ t[error] }}</p>{% endif %}
+    {% if msg %}<p class="notice" role="status">{{ t[msg] }}</p>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

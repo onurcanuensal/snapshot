@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block brand %}<span class="text-xl font-extrabold">Doneshot</span>{% endblock %}
+
+{% macro photos(kind) %}
+<section class="card mb-4">
+  <h2 class="text-xl font-bold">{{ t[kind] }}</h2>
+  <div id="photos-{{ kind }}">{% include "worker/_photos.html" %}</div>
+  <label class="btn btn-photo mt-3 min-h-20">
+    📷 {{ t.take_photo }}
+    <input class="sr-only" type="file" name="photo" accept="image/jpeg,image/png,image/webp" capture="environment"
+           hx-post="{{ base }}/photo/{{ kind }}" hx-trigger="change" hx-encoding="multipart/form-data"
+           hx-target="#photos-{{ kind }}" hx-indicator="#busy-{{ kind }}">
+  </label>
+  <p id="busy-{{ kind }}" class="htmx-indicator mt-2 font-semibold" role="status">{{ t.uploading }}</p>
+</section>
+{% endmacro %}
+
+{% block main %}
+<h1 class="text-2xl font-bold">{{ site.name }}</h1>
+<p class="mb-4 text-stone-600">{{ visit.worker_name }} · {{ visit.started_at | local }}</p>
+<p id="net-error" class="error sticky top-2 z-10" role="alert" hidden>{{ t.net_error }}</p>
+
+{% with kind = "before" %}{{ photos(kind) }}{% endwith %}
+
+<section class="card mb-4">
+  <h2 class="mb-2 text-xl font-bold">{{ t.tasks }}</h2>
+  {% for task in visit.tasks %}
+  <label class="flex min-h-14 cursor-pointer items-center gap-3 border-b border-stone-200 py-2 text-lg last:border-0">
+    <input class="size-7 shrink-0 accent-brand" type="checkbox" form="finish" name="done" value="{{ loop.index0 }}" {{ "checked" if task.done }}
+           hx-post="{{ base }}/save" hx-trigger="change" hx-include="[form=finish]" hx-swap="none" hx-sync="#finish:replace">
+    <span>{{ task.title }}</span>
+  </label>
+  {% endfor %}
+</section>
+
+{% with kind = "after" %}{{ photos(kind) }}{% endwith %}
+
+<section class="card mb-4">
+  <label class="block text-xl font-bold" for="note">{{ t.note }}</label>
+  <textarea class="input" id="note" name="note" form="finish" rows="3" maxlength="1000"
+            hx-post="{{ base }}/save" hx-trigger="input changed delay:800ms, change" hx-include="[form=finish]"
+            hx-swap="none" hx-sync="#finish:replace">{{ visit.note }}</textarea>
+</section>
+
+<form id="finish" method="post" action="{{ base }}/finish">
+  <button class="btn btn-primary min-h-20 text-2xl" data-finish>✓ {{ t.finish }}</button>
+</form>
+{% endblock %}

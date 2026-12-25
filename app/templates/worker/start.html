@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block brand %}<span class="text-xl font-extrabold">Doneshot</span>{% endblock %}
+{% block main %}
+<h1 class="text-2xl font-bold">{{ site.name }}</h1>
+<p class="mb-4 text-stone-600">{{ site.address }}</p>
+<form class="card" method="post" action="/q/{{ site.qr_token }}">
+  <label class="block text-lg font-semibold" for="name">{{ t.your_name }}</label>
+  <input class="input text-lg" id="name" name="name" autocomplete="name" maxlength="80" required>
+  <button class="btn btn-primary mt-4 min-h-16 text-xl">{{ t.start }}</button>
+</form>
+{% endblock %}

@@ -1,16 +1,25 @@
-# Arbeitsbericht
+# Doneshot
+
+Foto machen. Arbeit bewiesen.
+
+## Starten
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\uvicorn main:app --no-access-log   # keine IP-Adressen im Log
-.venv\Scripts\pytest
+copy .env.example .env      # BASE_URL anpassen
+docker compose up -d --build
+docker compose logs web     # hier steht lokal der Anmeldelink
 ```
 
-Umgebungsvariablen: `APP_NAME` (Text in "Erstellt mit …"), `STRIPE_LINK`, `DATA_DIR`.
+Dann BASE_URL öffnen (Standard: http://localhost:8000).
 
-Zähler ansehen:
+## Tests
 
 ```powershell
-.venv\Scripts\python -c "import sqlite3; print(sqlite3.connect('data/counts.db').execute('select * from counts').fetchall())"
+docker compose run --rm --build test
 ```
+
+## Vor dem Livegang
+
+HTTPS per Reverse Proxy, SMTP in `.env`, eigenes `POSTGRES_PASSWORD`, Backups der Volumes.
+Hinter einem Proxy `--proxy-headers --forwarded-allow-ips=<Proxy-IP>` an uvicorn geben,
+sonst teilen sich alle Besucher ein Rate Limit.

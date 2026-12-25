@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="mb-3"><a class="underline" href="/app">← {{ t.sites }}</a></p>
+{% if site %}
+<a class="btn btn-primary mb-4" href="/app/sites/{{ site.id }}/qr.pdf">{{ t.qr_pdf }}</a>
+{% endif %}
+<form class="card" method="post" action="/app/sites/{{ site.id if site else 'new' }}">
+  <h1 class="text-2xl font-bold">{{ site.name if site else t.new_site }}</h1>
+  <label class="label" for="name">{{ t.site_name }}</label>
+  <input class="input" id="name" name="name" value="{{ v.name }}" maxlength="100" required>
+  <label class="label" for="address">{{ t.address }}</label>
+  <input class="input" id="address" name="address" value="{{ v.address }}" maxlength="200" required>
+  <label class="label" for="tasks">{{ t.tasks }}</label>
+  <textarea class="input" id="tasks" name="tasks" rows="7" required>{{ v.tasks | join("\n") if v.tasks else "" }}</textarea>
+  <button class="btn btn-primary mt-5">{{ t.save }}</button>
+</form>
+{% if site %}
+<form class="mt-4" method="post" action="/app/sites/{{ site.id }}/renew-qr" data-confirm="{{ t.renew_confirm }}">
+  <button class="btn btn-secondary">{{ t.renew }}</button>
+</form>
+{% endif %}
+{% endblock %}

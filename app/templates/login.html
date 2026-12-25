@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="mb-4 text-center text-lg font-semibold">{{ t.slogan }}</p>
+<form class="card" method="post" action="/login">
+  <h1 class="text-2xl font-bold">{{ t.login }}</h1>
+  <p class="mt-1 text-stone-600">{{ t.login_intro }}</p>
+  <label class="label" for="email">{{ t.email }}</label>
+  <input class="input" id="email" type="email" name="email" autocomplete="email" maxlength="254" required>
+  <button class="btn btn-primary mt-4">{{ t.send_link }}</button>
+</form>
+{% endblock %}

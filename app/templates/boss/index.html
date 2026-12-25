@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="mb-4 flex items-center justify-between gap-3">
+  <a href="/app/company" class="flex items-center gap-3 font-semibold">
+    {% if company.logo %}<img src="/app/logo" alt="" class="h-10 max-w-24 object-contain">{% endif %}
+    <span class="underline">{{ company.name }}</span>
+  </a>
+  <form method="post" action="/logout"><button class="cursor-pointer text-sm underline">{{ t.logout }}</button></form>
+</div>
+<h1 class="text-2xl font-bold">{{ t.sites }}</h1>
+<ul class="my-3 space-y-2">
+  {% for site in sites %}
+  <li><a class="card block" href="/app/sites/{{ site.id }}">
+    <span class="block font-bold">{{ site.name }}</span>
+    <span class="text-sm text-stone-600">{{ site.address }}</span>
+  </a></li>
+  {% else %}
+  <li class="card text-stone-600">{{ t.no_sites }}</li>
+  {% endfor %}
+</ul>
+<a class="btn btn-primary" href="/app/sites/new">{{ t.new_site }}</a>
+{% endblock %}
