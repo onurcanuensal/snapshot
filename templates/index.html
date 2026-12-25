@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>{{ t.heading }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #f3f4f1; color: #1c211d; }
+    header { background: #14532d; color: #fff; padding: 1rem 1rem 3.5rem; }
+    .wrap { max-width: 32rem; margin: 0 auto; }
+    header a { float: right; color: #fff; font-size: .9rem; border: 1px solid #ffffff80; border-radius: 2rem; padding: .35rem .9rem; text-decoration: none; }
+    h1 { clear: both; margin: 0; padding-top: 1rem; font-size: 1.6rem; line-height: 1.25; }
+    main { padding: 0 1rem 2rem; margin-top: -2.5rem; }
+    .card { background: #fff; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 6px 24px #0000001a; }
+    label { display: block; margin-bottom: .35rem; font-weight: 600; font-size: .95rem; }
+    .field { margin-top: 1rem; }
+    .photo { display: block; border: 2px dashed #b7c2b9; border-radius: .75rem; padding: .9rem; background: #f8faf8; }
+    .photo + .photo { margin-top: .75rem; }
+    input, textarea, button { width: 100%; font: inherit; }
+    input:not([type=file]), textarea { padding: .75rem; border: 1px solid #c5ccc6; border-radius: .6rem; background: #fff; color: inherit; }
+    textarea { resize: vertical; }
+    input[type=file] { font-size: .9rem; font-weight: 400; }
+    input[type=file]::file-selector-button { font: inherit; font-weight: 600; color: #14532d; background: #e3eee6; border: 0; border-radius: .5rem; padding: .6rem .9rem; margin-right: .75rem; }
+    button { min-height: 3.25rem; border-radius: .75rem; font-weight: 700; cursor: pointer; }
+    .primary { margin-top: 1.5rem; border: 0; background: #166534; color: #fff; }
+    .secondary { margin-top: 1rem; border: 2px solid #166534; background: transparent; color: #166534; }
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .hint { margin: .5rem 0 0; font-size: .85rem; color: #5b655d; }
+    .error { margin: 0 0 1rem; padding: .75rem; border-radius: .6rem; background: #fdecee; color: #9f0019; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="/?lang={{ 'en' if lang == 'de' else 'de' }}">{{ t.other }}</a>
+      <h1>{{ t.heading }}</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <form class="card" method="post" action="/report" enctype="multipart/form-data">
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <input type="hidden" name="lang" value="{{ lang }}">
+      <label class="photo">{{ t.before }}
+        <input type="file" name="before" accept="image/jpeg,image/png,image/webp" required>
+      </label>
+      <label class="photo">{{ t.after }}
+        <input type="file" name="after" accept="image/jpeg,image/png,image/webp" required>
+      </label>
+      <p class="hint">{{ t.hint }}</p>
+      <div class="field">
+        <label for="company">{{ t.company }}</label>
+        <input id="company" name="company" autocomplete="organization" maxlength="{{ max_name }}" value="{{ v.company }}" required>
+      </div>
+      <div class="field">
+        <label for="place">{{ t.place }}</label>
+        <input id="place" name="place" maxlength="{{ max_name }}" value="{{ v.place }}" required>
+      </div>
+      <div class="field">
+        <label for="work">{{ t.work }}</label>
+        <textarea id="work" name="work" rows="5" maxlength="{{ max_work }}" required>{{ v.work }}</textarea>
+      </div>
+      <button class="primary" type="submit">{{ t.submit }}</button>
+    </form>
+    <form method="post" action="/pro">
+      <button class="secondary" type="submit">{{ t.pro }}</button>
+    </form>
+  </main>
+</body>
+</html>
